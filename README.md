@@ -14,6 +14,8 @@ parses the new media. When every asset `.res` is already included it does nothin
 
 **HighFleet Steam 1.163 only · Requires [Modloader v4.2.0-preview.1](https://github.com/logdot/Highfleet-Modloader/releases/tag/v4.2.0-preview.1)**
 
+[Report an issue](https://github.com/Duumvir-hf/hf_media_loader/issues) · [Releases](https://github.com/Duumvir-hf/hf_media_loader/releases)
+
 ## Install
 
 1. Close the game and install Modloader.
