@@ -1,4 +1,4 @@
-//! Standalone `Media/media.res` Include loader for `Modloader/assets`.
+//! Standalone `Media/media.res` Include loader and part-module merger for `Modloader/assets`.
 //!
 //! Portions adapted from `hf_manual` v0.1.0 (MIT, Copyright (c) 2026 Duumvir-hf).
 //!
@@ -7,8 +7,13 @@
 //! must then be closed and relaunched because the engine only reads `media.res` during startup.
 //! The first launch intentionally freezes every other game thread and prints a notice until the
 //! user closes the game manually.
+//!
+//! Also merges `Body`/`Stats` part cutouts from `Modloader/assets/modules/**/*.seria` into
+//! `Libraries/parts.seria` and `Libraries/OL.seria` before the game loads its libraries.
 
 highfleet_mod_api::export_logger!();
+
+mod modules;
 
 use std::collections::BTreeSet;
 use std::ffi::{c_char, CStr};
@@ -28,6 +33,10 @@ unsafe extern "C" fn version(version: *const c_char) -> bool {
 
 #[no_mangle]
 extern "C" fn init() -> bool {
+    match game_root() {
+        Some(root) => modules::merge_on_startup(&root),
+        None => log::warn!("hf_media_loader: cannot determine the game root; part modules skipped"),
+    }
     match ensure_media_includes() {
         Ok(true) => hold_until_closed(),
         Ok(false) => {}

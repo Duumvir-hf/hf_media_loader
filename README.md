@@ -23,6 +23,16 @@ parses the new media. When every asset `.res` is already included it does nothin
 3. Put each mod's asset files (`.res` manifests, textures, locale files) under the game's
    `Modloader/assets/` (subfolders are scanned recursively).
 
+## Plug-n-play part modules
+
+This DLL also merges cut-out part modules from `Modloader/assets/modules/**/*.seria` into `Libraries/parts.seria` and/or `Libraries/OL.seria` at startup, before the game loads its libraries.
+A module file contains a `Body` cut-out from `parts.seria` (copy the block including its `m_children=15` line) and/or a `Stats` cut-out from `OL.seria` (including its `m_stats=2051` line); full library exports work too.
+Every module file is validated first: bad braces, non-UTF-8 files and `Body`/`Stats` blocks without `m_oid` are logged and skipped without touching the libraries.
+Existing OIDs always win; duplicate module OIDs are ignored with a warning.
+Writes go through a synced temp file, a backup to `Libraries/parts.seria.exted_modules.bak` / `Libraries/OL.seria.exted_modules.bak`, and an atomic rename.
+Injected OIDs are recorded in `Modloader/assets/.exted_modules_manifest.tsv`; deleting a module file and launching again removes its injected entries (entries you added yourself are left alone), and relaunching unchanged is a no-op with no duplicates.
+The module merge runs before the `media.res` check, so it still happens on a launch that intentionally freezes for a new `.res` Include; check the Modloader log for merged/removed/skipped OIDs.
+
 ## Development
 
 ```sh

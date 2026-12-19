@@ -2,7 +2,7 @@
 name = "hf-media-loader"
 version = "0.1.0"
 edition = "2021"
-description = "HighFleet (Steam 1.163): standalone Modloader/assets .res Include loader for Media/media.res."
+description = "HighFleet (Steam 1.163): standalone Modloader/assets .res Include loader for Media/media.res and part module merger for Libraries/parts.seria and OL.seria."
 license = "MIT"
 authors = ["Duumvir-hf"]
 repository = "https://github.com/Duumvir-hf/hf_media_loader"
