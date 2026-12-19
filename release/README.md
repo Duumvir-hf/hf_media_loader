@@ -35,7 +35,7 @@ The build outputs `target/x86_64-pc-windows-msvc/release/hf_media_loader.dll`
 
 ## Plug-n-play part modules
 
-This DLL also merges cut-out part modules from `Modloader/assets/modules/**/*.seria` into `Libraries/parts.seria` and/or `Libraries/OL.seria` at startup, before the game loads its libraries.
+This DLL also writes cut-out part modules from `Modloader/assets/modules/**/*.seria` into the on-disk `Libraries/parts.seria` and/or `Libraries/OL.seria` files at startup, before the game loads its libraries (not a runtime-only overlay).
 A module file contains a `Body` cut-out from `parts.seria` (copy the block including its `m_children=15` line) and/or a `Stats` cut-out from `OL.seria` (including its `m_stats=2051` line); full library exports work too.
 Every module file is validated first: bad braces, non-UTF-8 files and `Body`/`Stats` blocks without `m_oid` are logged and skipped without touching the libraries.
 Existing OIDs always win; duplicate module OIDs are ignored with a warning.

@@ -726,7 +726,7 @@ fn merge_library(
         }
         if !additions.is_empty() {
             log::info!(
-                "hf_media_loader: {}: merged {} module OID(s): {} (backup {})",
+                "hf_media_loader: {}: wrote {} module OID(s) into library: {} (backup {})",
                 path.display(),
                 additions.len(),
                 additions
